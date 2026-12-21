@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:SuitUpMobile.Controls"
+             x:Class="SuitUpMobile.Views.JobDetailsPage"
+             Title="Job details"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="16" Padding="16,20,16,16">
+
+                <Label Text="‹ Back to saved jobs" FontSize="14" FontAttributes="Bold"
+                       TextColor="{StaticResource Navy}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label x:Name="TitleLabel" FontSize="22" FontAttributes="Bold" />
+                        <Label x:Name="CompanyLabel" FontSize="14" TextColor="{StaticResource InkSoft}" />
+                        <Label x:Name="MetaLabel" FontSize="13" TextColor="{StaticResource InkSoft}" />
+                    </VerticalStackLayout>
+                    <controls:FitRing x:Name="FitRingControl" Grid.Column="1"
+                                      WidthRequest="72" HeightRequest="72" />
+                </Grid>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="AI analysis" FontAttributes="Bold" FontSize="15" />
+                        <Label x:Name="AiSummaryLabel" FontSize="14" />
+                        <Label x:Name="CoverageLabel" FontSize="13" TextColor="{StaticResource InkSoft}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="What your resume covers" FontAttributes="Bold" FontSize="15" />
+                        <VerticalStackLayout x:Name="CoveredList" Spacing="6" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Gaps" FontAttributes="Bold" FontSize="15" />
+                        <VerticalStackLayout x:Name="GapList" Spacing="6" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Padding="16,8,16,16">
+            <Button Text="Tailor my resume" Style="{StaticResource AmberButton}"
+                    Clicked="OnTailorTapped" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

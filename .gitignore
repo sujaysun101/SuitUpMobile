@@ -1,0 +1,38 @@
+## .NET / MAUI
+bin/
+obj/
+out/
+artifacts/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+[Ll]og/
+[Ll]ogs/
+
+## Android / iOS build output
+*.apk
+*.aab
+*.ipa
+*.app
+*.dSYM
+
+## Secrets and local config
+*.pfx
+*.keystore
+appsettings.*.json
+!appsettings.json
+.env
+.env.*
+
+## OS files
+.DS_Store
+Thumbs.db

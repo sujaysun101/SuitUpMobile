@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:SuitUpMobile.Controls"
+             xmlns:models="clr-namespace:SuitUpMobile.Models"
+             x:Class="SuitUpMobile.Views.HomePage"
+             Title="SuitUp"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16">
+
+            <!-- Navy header -->
+            <Border BackgroundColor="{StaticResource Navy}" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 0,0,24,24" Padding="20,28,20,22">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="GreetingLabel" FontSize="26" FontAttributes="Bold"
+                           TextColor="{StaticResource OnNavy}" />
+                    <Label x:Name="ProgramLabel" FontSize="13"
+                           TextColor="{StaticResource OnNavySoft}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="16" Padding="16,0,16,24">
+
+                <!-- Resume readiness -->
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+                        <controls:FitRing x:Name="ReadinessRing" WidthRequest="72" HeightRequest="72" />
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="Resume readiness" FontAttributes="Bold" FontSize="15" />
+                            <Label x:Name="ReadinessVerdict" Text="Looking good" FontSize="13"
+                                   TextColor="{StaticResource AmberDark}" FontAttributes="Bold" />
+                            <Label x:Name="ReadinessNote" FontSize="13"
+                                   TextColor="{StaticResource InkSoft}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Label x:Name="SavedJobsHeader" FontSize="17" FontAttributes="Bold" Margin="2,4,0,0" />
+
+                <!-- Saved jobs -->
+                <CollectionView x:Name="JobsView" SelectionMode="Single"
+                                SelectionChanged="OnJobSelected">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:JobPosting">
+                            <Border Style="{StaticResource Card}">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="16" />
+                                        <Label FontSize="13" TextColor="{StaticResource InkSoft}">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Company}" />
+                                                    <Span Text=" · " />
+                                                    <Span Text="{Binding Location}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        <Label Text="{Binding WorkMode}" FontSize="12"
+                                               TextColor="{StaticResource InkSoft}" />
+                                    </VerticalStackLayout>
+                                    <controls:FitRing Grid.Column="1" Percent="{Binding FitScore}"
+                                                      WidthRequest="60" HeightRequest="60"
+                                                      VerticalOptions="Center" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

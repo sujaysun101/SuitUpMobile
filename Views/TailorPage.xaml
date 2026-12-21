@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SuitUpMobile.Views.TailorPage"
+             Title="Tailor resume"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="16" Padding="16,20,16,16">
+
+                <Label Text="‹ Back to job details" FontSize="14" FontAttributes="Bold"
+                       TextColor="{StaticResource Navy}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+
+                <Label Text="Make it a better fit." FontSize="22" FontAttributes="Bold" />
+                <Label x:Name="SubLabel" FontSize="14" TextColor="{StaticResource InkSoft}" />
+                <Label x:Name="CounterLabel" FontSize="13" FontAttributes="Bold"
+                       TextColor="{StaticResource AmberDark}" />
+
+                <VerticalStackLayout x:Name="EditsList" Spacing="12" />
+
+                <Label Text="Your original resume stays unchanged." FontSize="12"
+                       TextColor="{StaticResource InkSoft}" HorizontalOptions="Center" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Padding="16,8,16,16" Spacing="6">
+            <Button x:Name="GenerateButton" Text="Generate tailored resume"
+                    Style="{StaticResource PrimaryButton}" Clicked="OnGenerateTapped" />
+            <Label x:Name="HintLabel" Text="Select at least one edit to generate."
+                   FontSize="12" TextColor="{StaticResource GapRed}"
+                   HorizontalOptions="Center" IsVisible="False" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

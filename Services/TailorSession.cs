@@ -20,7 +20,7 @@ public class TailorSession
 
 	public void Complete(IEnumerable<ResumeEdit> accepted)
 	{
-		AcceptedEdits = accepted.ToList();
+		AcceptedEdits = accepted?.Where(e => e is not null).ToList() ?? new List<ResumeEdit>();
 	}
 
 	public int ImprovedScore =>

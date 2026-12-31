@@ -20,7 +20,18 @@ public class JobPosting
 
 	public int TotalRequirements => CoveredRequirements.Count + Gaps.Count;
 
-	public string TailoredFileName => $"Sujay_Sundar_Resume_{Company}.pdf";
+	public string TailoredFileName => $"Sujay_Sundar_Resume_{SanitizeFileNamePart(Company)}.pdf";
+
+	private static string SanitizeFileNamePart(string value)
+	{
+		if (string.IsNullOrWhiteSpace(value)) return "Company";
+		var invalid = Path.GetInvalidFileNameChars();
+		var chars = value.Trim()
+			.Select(c => invalid.Contains(c) || char.IsWhiteSpace(c) ? '_' : c)
+			.ToArray();
+		var cleaned = new string(chars).Trim('_');
+		return string.IsNullOrEmpty(cleaned) ? "Company" : cleaned;
+	}
 }
 
 public class ResumeEdit
